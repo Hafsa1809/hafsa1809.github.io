@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khadizatul Kobra | Academic Portfolio</title>
+  <style>
+    :root {
+      --page: #eef2f6; --card: #ffffff; --text: #1f2a36; --muted: #52606d;
+      --blue: #12355b; --blue-dark: #0b2440; --gold: #b08a2e; --line: #d9e0e8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--page); color: var(--text);
+      font: 1.05rem/1.75 Georgia, "Times New Roman", serif; }
+    a { color: var(--blue); overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .skip { position: absolute; left: -999px; background: #fff; padding: .5rem; }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    /* Header (Home) */
+    header { background: var(--blue); color: #fff; text-align: center;
+      padding: 3rem 1.25rem 2.5rem; border-bottom: 4px solid var(--gold); }
+    h1 { margin: 0; font-size: clamp(1.9rem, 7vw, 2.9rem); line-height: 1.2; letter-spacing: .01em; }
+    header p { margin: .3rem 0 0; color: #dbe5f0; }
+    header .tagline { margin-top: .6rem; color: var(--gold); font-style: italic; font-size: 1.15rem; letter-spacing: .04em; }
+
+    /* Content cards */
+    main { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+      padding: 1.6rem 1.85rem; margin-bottom: 1.4rem; scroll-margin-top: 1rem;
+      box-shadow: 0 2px 6px rgba(18, 53, 91, .07); }
+    h2 { margin: 0 0 .75rem; color: var(--blue); font-size: 1.45rem;
+      padding-bottom: .4rem; border-bottom: 2px solid var(--gold); display: inline-block; }
+    h3 { margin: 1.1rem 0 .3rem; font-size: 1.08rem; color: var(--blue-dark); }
+    p { margin: 0 0 .75rem; }
+    ul { margin: .25rem 0 .75rem; padding-left: 1.3rem; }
+    li { margin-bottom: .2rem; }
+    .meta { color: var(--muted); }
+
+    /* Boxes inside cards */
+    .box { background: #f5f8fb; border: 1px solid var(--line); border-left: 4px solid var(--blue);
+      border-radius: 6px; padding: .9rem 1.1rem; margin-top: .85rem; }
+    .box h3 { margin-top: 0; }
+    .box p { margin: 0; }
+    .boxes { list-style: none; padding: 0; margin: .4rem 0 .9rem; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .6rem; }
+    .boxes li { background: #f5f8fb; border: 1px solid var(--line); border-left: 4px solid var(--gold);
+      border-radius: 6px; padding: .55rem .8rem; margin: 0; line-height: 1.45; }
+    .contact-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .6rem; }
+    .contact-boxes .box { margin-top: 0; }
+
+    /* Footer */
+    footer { text-align: center; padding: 1.5rem 1rem 2rem; font-size: .95rem; color: var(--muted); }
+
+    /* Contents panel (after header) */
+    .contents { background-color: var(--blue);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 22px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 22px);
+      padding: 2.75rem 1.25rem 3rem; text-align: center;
+      border-bottom: 4px solid var(--gold); }
+    .contents h2 { position: relative; display: inline-block; margin: 0 0 2.5rem; padding: 0 1.5rem;
+      border: 0; color: var(--gold); font: 900 clamp(2rem, 7vw, 3rem)/1.1 Georgia, "Times New Roman", serif;
+      letter-spacing: .06em; text-transform: uppercase; }
+    .contents .spark { position: absolute; color: #fff; font-size: .9rem; }
+    .contents .s1 { left: -.4rem; top: .2rem; }
+    .contents .s2 { right: -.2rem; top: -.6rem; }
+    .contents .s3 { right: 1rem; bottom: -.7rem; font-size: .6rem; }
+    .contents ol { list-style: none; margin: 0 auto; padding: 0; max-width: 52rem; display: grid;
+      grid-template-columns: repeat(4, 1fr); gap: 2.25rem 1.25rem; }
+    .contents a { display: inline-flex; align-items: center; gap: .4rem; color: #fff; text-decoration: none; }
+    .contents .num { font: 900 1.9rem/1 Georgia, "Times New Roman", serif; }
+    .contents .label { background: #fff; color: var(--blue); border-radius: 999px; padding: .2rem .7rem;
+      font: 700 .72rem/1.3 Verdana, Arial, sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+    .contents a:hover .label { background: var(--gold); color: #fff; }
+    .contents a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 999px; }
+    @media (max-width: 40rem) { .contents ol { grid-template-columns: repeat(2, 1fr); } }
+
+    @media (max-width: 30rem) {
+      section { padding: 1.25rem 1.1rem; }
+      body { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header id="home">
+    <h1>Khadizatul Kobra</h1>
+    <p class="tagline">Academic Portfolio</p>
+    <p>Dept. of Sciences of Hadith and Islamic Studies</p>
+    <p>International Islamic University Chittagong</p>
+  </header>
+
+  <nav class="contents" aria-labelledby="contents-title">
+    <h2 id="contents-title">Contents
+      <span class="spark s1" aria-hidden="true">&#10022;</span>
+      <span class="spark s2" aria-hidden="true">&#10023;</span>
+      <span class="spark s3" aria-hidden="true">&#10022;</span>
+    </h2>
+    <ol>
+      <li><a href="#home"><span class="num">01</span><span class="label">Home</span></a></li>
+      <li><a href="#about"><span class="num">02</span><span class="label">About Me</span></a></li>
+      <li><a href="#education"><span class="num">03</span><span class="label">Education</span></a></li>
+      <li><a href="#interests"><span class="num">04</span><span class="label">Academic Interests</span></a></li>
+      <li><a href="#skills"><span class="num">05</span><span class="label">Skills</span></a></li>
+      <li><a href="#activities"><span class="num">06</span><span class="label">Activities &amp; Certificates</span></a></li>
+      <li><a href="#contact"><span class="num">07</span><span class="label">Contact</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About Me</h2>
+      <p>I am a student of Sciences of Hadith and Islamic Studies at International Islamic University Chittagong, with a strong interest in Hadith, Arabic and academic research.</p>
+      <p>My future aspiration is to pursue higher studies and then research for contributing to and exploring the field of Islam.</p>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div class="box">
+        <h3>B.A. (Honours) in Sciences of Hadith and Islamic Studies</h3>
+        <p>International Islamic University Chittagong<br>
+          <span class="meta">Current student, 3rd year · Expected graduation: 2028</span></p>
+      </div>
+      <div class="box">
+        <h3>Higher Secondary Certificate (HSC)</h3>
+        <p>Cumilla Victoria Government College, Comilla<br>
+          <span class="meta">GPA 5.00 · Passing year: 2023</span></p>
+      </div>
+    </section>
+
+    <section id="interests" aria-labelledby="interests-title">
+      <h2 id="interests-title">Academic Interests</h2>
+      <h3>Research interests</h3>
+      <ul class="boxes">
+        <li>Hadith</li>
+        <li>Fiqh</li>
+        <li>Islamic History</li>
+        <li>Global Politics</li>
+        <li>Islamic Architecture</li>
+        <li>Arabic Language</li>
+      </ul>
+      <h3>Other interests</h3>
+      <ul class="boxes">
+        <li>Islamic Calligraphy</li>
+        <li>Islamic Illumination</li>
+      </ul>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <h3>Computer skills</h3>
+      <ul class="boxes">
+        <li>Basic HTML</li>
+        <li>Microsoft Word</li>
+        <li>Microsoft PowerPoint</li>
+        <li>Microsoft Excel</li>
+      </ul>
+      <h3>Personal skills</h3>
+      <ul class="boxes">
+        <li>Time management</li>
+      </ul>
+      <h3>Languages</h3>
+      <ul class="boxes">
+        <li>Bangla (native)</li>
+        <li>English (reading, writing, speaking)</li>
+        <li>Arabic (reading, writing, intermediate speaking)</li>
+        <li>Urdu (reading and speaking)</li>
+        <li>Hindi (speaking)</li>
+      </ul>
+    </section>
+
+    <section id="activities" aria-labelledby="activities-title">
+      <h2 id="activities-title">Activities and Certificates</h2>
+      <h3>Activities</h3>
+      <ul class="boxes">
+        <li>Academic assignments, presentations and workshops</li>
+        <li>Participation in educational, cultural and academic activities and competitions</li>
+      </ul>
+      <h3>Certificates and Awards</h3>
+      <ul class="boxes">
+        <li>Merit awards</li>
+        <li>Certificates from various competitions and courses</li>
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="contact-boxes">
+        <div class="box"><p>Email: <a href="mailto:karimunnahar914@gmail.com">karimunnahar914@gmail.com</a></p></div>
+        <div class="box"><p>GitHub: <a href="https://github.com/Hafsa1809">github.com/Hafsa1809</a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Khadizatul Kobra. Academic Portfolio.</p>
+  </footer>
+</body>
+</html>
